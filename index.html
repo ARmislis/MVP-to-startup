@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f5">
+  <title>Отметка — журнал посещаемости</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="./" aria-label="Отметка — на главную"><span class="brand-icon">✓</span><span>отметка<span class="brand-dot">.</span></span></a>
+      <div class="side-label">РАБОЧЕЕ ПРОСТРАНСТВО</div>
+      <div class="side-active"><span class="nav-icon">▦</span> Журнал посещаемости</div>
+      <div class="side-bottom"><div class="side-avatar">О</div><div><strong>Ваш журнал</strong><small>Данные на этом устройстве</small></div><span class="side-spark">✳</span></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div><span class="breadcrumb">Рабочее пространство</span><span class="crumb-sep">/</span><span>Журнал</span></div><div class="data-actions"><button class="text-action" id="import-data">Импорт</button><button class="text-action" id="export-data">Экспорт</button><input id="import-file" type="file" accept="application/json,.json" hidden><span class="top-date" id="today"></span></div></header>
+      <div class="content">
+        <div class="page-heading"><div><div class="eyebrow"><span></span> ВАШ УЧЕБНЫЙ ЖУРНАЛ</div><div class="title-line"><h1 id="discipline">Моя дисциплина</h1><button class="icon-button edit-title" id="edit-discipline" aria-label="Изменить название дисциплины" title="Изменить название">✎</button></div><p>Все занятия и посещаемость — в одном месте.</p></div><button class="button primary" id="add-lesson"><span>＋</span> Новое занятие</button></div>
+        <section class="workspace" aria-label="Журнал посещаемости">
+          <div class="section-heading"><div><div class="overline">ОБЗОР</div><h2>Посещаемость</h2><p>Выберите группу и занятие, чтобы отметить студентов.</p></div></div>
+          <div class="filters"><label>Группа<select id="group-select" aria-label="Группа"></select></label><button class="button outline" id="add-group"><span>＋</span> Добавить группу</button><label class="lesson-filter">Занятие<select id="lesson-select" aria-label="Занятие"></select></label><button class="icon-button delete-button" id="delete-lesson" title="Удалить занятие" aria-label="Удалить занятие">⌫</button></div>
+          <div class="stats" id="stats"></div>
+          <div class="roster-header"><div><div class="overline">СПИСОК ГРУППЫ</div><h2>Студенты <span class="count" id="student-count">0</span></h2><p id="roster-subtitle">Выберите группу, чтобы начать.</p></div><div class="roster-actions"><button class="button subtle" id="mark-all">✓ &nbsp;Все присутствуют</button><button class="button outline" id="add-students"><span>＋</span> Добавить студентов</button></div></div>
+          <div class="table-wrap"><table><thead><tr><th>СТУДЕНТ</th><th>ПОСЕЩАЕМОСТЬ</th><th><span class="sr-only">Действия</span></th></tr></thead><tbody id="student-list"></tbody></table><div class="empty" id="empty" hidden></div></div>
+          <div class="table-footer"><span><span class="save-dot"></span> Данные сохраняются в этом браузере · используйте экспорт для резервной копии</span><button class="text-danger" id="delete-group">Удалить группу</button></div>
+        </section>
+        <footer>ОТМЕТКА <span>✳</span> ПРОСТОЙ ЖУРНАЛ ДЛЯ ВАШИХ ЗАНЯТИЙ</footer>
+      </div>
+    </main>
+  </div>
+  <dialog id="modal"><form id="modal-form"><div class="modal-top"><div><div class="overline" id="modal-eyebrow">ЖУРНАЛ</div><h2 id="modal-title"></h2></div><button type="button" class="icon-button" id="close-modal" aria-label="Закрыть">✕</button></div><p id="modal-description"></p><div id="modal-fields"></div><div class="modal-actions"><button type="button" class="button outline" id="cancel-modal">Отмена</button><button class="button primary" id="submit-modal" type="submit">Сохранить</button></div><div class="form-error" id="form-error" role="alert"></div></form></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
