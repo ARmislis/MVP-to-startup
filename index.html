@@ -6,10 +6,26 @@
   <meta name="theme-color" content="#f6f7f5">
   <title>Отметка — журнал посещаемости</title>
   <link rel="stylesheet" href="./style.css">
+  <script src="./auth.js" defer></script>
   <script src="./app.js" defer></script>
 </head>
 <body>
-  <div class="app-shell">
+  <main class="login-page" id="login-page">
+    <div class="login-card">
+      <a class="brand login-brand" href="./"><span class="brand-icon">✓</span><span>отметка<span class="brand-dot">.</span></span></a>
+      <div class="eyebrow"><span></span> ДЕМО-ВЕРСИЯ</div>
+      <h1>Вход в журнал</h1>
+      <p class="login-description">Войдите в админку, чтобы управлять группами и посещаемостью.</p>
+      <form id="login-form">
+        <label>Логин<input id="login-name" name="username" autocomplete="username" required autofocus></label>
+        <label>Пароль<input id="login-password" name="password" type="password" autocomplete="current-password" required></label>
+        <p class="login-error" id="login-error" role="alert" aria-live="polite"></p>
+        <button class="button primary login-submit" type="submit">Войти</button>
+      </form>
+      <p class="login-note">Демо-вход не защищает данные: журнал хранится в этом браузере.</p>
+    </div>
+  </main>
+  <div class="app-shell" id="app-shell" hidden>
     <aside class="sidebar">
       <a class="brand" href="./" aria-label="Отметка — на главную"><span class="brand-icon">✓</span><span>отметка<span class="brand-dot">.</span></span></a>
       <div class="side-label">РАБОЧЕЕ ПРОСТРАНСТВО</div>
@@ -17,7 +33,7 @@
       <div class="side-bottom"><div class="side-avatar">О</div><div><strong>Ваш журнал</strong><small>Данные на этом устройстве</small></div><span class="side-spark">✳</span></div>
     </aside>
     <main class="main">
-      <header class="topbar"><div><span class="breadcrumb">Рабочее пространство</span><span class="crumb-sep">/</span><span>Журнал</span></div><div class="data-actions"><button class="text-action" id="import-data">Импорт</button><button class="text-action" id="export-data">Экспорт</button><input id="import-file" type="file" accept="application/json,.json" hidden><span class="top-date" id="today"></span></div></header>
+      <header class="topbar"><div><span class="breadcrumb">Рабочее пространство</span><span class="crumb-sep">/</span><span>Журнал</span></div><div class="data-actions"><button class="text-action" id="import-data">Импорт</button><button class="text-action" id="export-data">Экспорт</button><input id="import-file" type="file" accept="application/json,.json" hidden><span class="top-date" id="today"></span><button class="text-action" id="logout">Выйти</button></div></header>
       <div class="content">
         <div class="page-heading"><div><div class="eyebrow"><span></span> ВАШ УЧЕБНЫЙ ЖУРНАЛ</div><div class="title-line"><h1 id="discipline">Моя дисциплина</h1><button class="icon-button edit-title" id="edit-discipline" aria-label="Изменить название дисциплины" title="Изменить название">✎</button></div><p>Все занятия и посещаемость — в одном месте.</p></div><button class="button primary" id="add-lesson"><span>＋</span> Новое занятие</button></div>
         <section class="workspace" aria-label="Журнал посещаемости">
